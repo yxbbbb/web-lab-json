@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profiles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .user-card {
+            background: #f0f0f0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        .user-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .user-email {
+            color: blue;
+        }
+        #loading, #error {
+            text-align: center;
+            padding: 10px;
+        }
+        #error {
+            color: red;
+            background-color: #ffe6e6;
+        }
+    </style>
+</head>
+<body>
+    <h1>User Profiles</h1>
+    <div id="loading">Loading user profiles...</div>
+    <div id="userList"></div>
+    <div id="error"></div>
+
+    <script>
+        // Get the HTML elements we need to work with
+        const loadingElement = document.getElementById('loading');
+        const userListElement = document.getElementById('userList');
+        const errorElement = document.getElementById('error');
+
+        // Fetch the JSON data
+        fetch('userProfiles.json')
+            .then(response => {
+                // Check if the request was successful
+                if (!response.ok) {
+                    throw new Error('Could not load data: ' + response.status);
+                }
+                // Convert the response to JSON
+                return response.json();
+            })
+            .then(data => {
+                // Hide loading message
+                loadingElement.style.display = 'none';
+                // Display the users
+                displayUsers(data);
+            })
+            .catch(error => {
+                // Handle any errors
+                loadingElement.style.display = 'none';
+                errorElement.textContent = 'Error: ' + error.message;
+            });
+
+        function displayUsers(data) {
+            let html = '';
+            
+            // Loop through each user and create HTML for them
+            data.users.forEach(user => {
+                html += `
+                    <div class="user-card">
+                        <div class="user-name">${user.firstName} ${user.lastName}</div>
+                        <div class="user-email">Email: ${user.email}</div>
+                        <div>Birthday: ${user.dateOfBirth}</div>
+                        <div>Address: ${user.address.street}, ${user.address.city}</div>
+                        <div>Theme: ${user.preferences.theme}</div>
+                        <div>Language: ${user.preferences.language}</div>
+                        <div>Notifications: ${user.preferences.notifications ? 'On' : 'Off'}</div>
+                        <div>Newsletter: ${user.preferences.subscription ? 'Subscribed' : 'Not Subscribed'}</div>
+                    </div>
+                `;
+            });
+            
+            // Put the HTML into the page
+            userListElement.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

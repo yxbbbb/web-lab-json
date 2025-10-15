@@ -1,0 +1,58 @@
+{
+  "users": [
+    {
+      "firstName": "Alice",
+      "lastName": "Johnson",
+      "email": "alice.johnson@email.com",
+      "dateOfBirth": "1990-05-15",
+      "address": {
+        "street": "123 Main Street",
+        "city": "New York",
+        "state": "NY",
+        "zipCode": "10001"
+      },
+      "preferences": {
+        "theme": "dark",
+        "language": "English",
+        "notifications": true,
+        "subscription": true
+      }
+    },
+    {
+      "firstName": "Bob",
+      "lastName": "Smith",
+      "email": "bob.smith@email.com",
+      "dateOfBirth": "1985-12-10",
+      "address": {
+        "street": "456 Oak Avenue",
+        "city": "Los Angeles",
+        "state": "CA",
+        "zipCode": "90210"
+      },
+      "preferences": {
+        "theme": "light",
+        "language": "Spanish",
+        "notifications": false,
+        "subscription": false
+      }
+    },
+    {
+      "firstName": "Carol",
+      "lastName": "Williams",
+      "email": "carol.williams@email.com",
+      "dateOfBirth": "1992-08-22",
+      "address": {
+        "street": "789 Pine Road",
+        "city": "Chicago",
+        "state": "IL",
+        "zipCode": "60601"
+      },
+      "preferences": {
+        "theme": "dark",
+        "language": "French",
+        "notifications": true,
+        "subscription": true
+      }
+    }
+  ]
+}
